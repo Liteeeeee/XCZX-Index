@@ -1,25 +1,29 @@
-import { ShieldCheck, Sparkles, Sprout } from "lucide-react";
+// import { ShieldCheck, Sparkles, Sprout } from "lucide-react";
 
-import { PageHero } from "@/components/common/PageHero";
+// import { PageHero } from "@/components/common/PageHero";
 import { Reveal } from "@/components/common/Reveal";
 import { Seo } from "@/components/common/Seo";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { MainLayout } from "@/components/layout/MainLayout";
-import { brandHighlights, brandValues, standards} from "@/data/site";
+import { 
+  brandHighlights, 
+  // brandValues, 
+  // standards
+} from "@/data/site";
 
-const icons = [Sparkles, ShieldCheck, Sprout];
+// const icons = [Sparkles, ShieldCheck, Sprout];
 
 export function BrandPage() {
   return (
     <MainLayout>
       <Seo title="品牌中心" />
-      <PageHero
+      {/* <PageHero
         eyebrow="Brand Center"
         title="甄选好仙草，健康更放心"
         description="循四时之序，应天地之气，这是中式养生延续千年的从容智慧。我们走遍山川田野，寻一味道地仙草，承袭东方食养的千年智慧。以现代科技激发草本的内蕴，以严苛标准传递每一口安心的承诺。让中药文化不再是典籍里的遥远回声，而是日常里触手可及的温暖陪伴。"
-      />
+      /> */}
 
-      <section className="section-space">
+      {/* <section className="section-space">
         <div className="container grid gap-6 lg:grid-cols-3">
           {brandValues.map((item, index) => {
             const Icon = icons[index] ?? Sparkles;
@@ -39,9 +43,9 @@ export function BrandPage() {
             );
           })}
         </div>
-      </section>
+      </section> */}
 
-      <section className="section-space bg-brand-sand/45">
+      {/* <section className="section-space bg-brand-sand/45">
         <div className="container grid gap-14 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
           <SectionHeading
             eyebrow="Selection System"
@@ -62,7 +66,7 @@ export function BrandPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       <section className="section-space">
         <div className="container">
