@@ -5,7 +5,8 @@ import { Reveal } from "@/components/common/Reveal";
 import { Seo } from "@/components/common/Seo";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { MainLayout } from "@/components/layout/MainLayout";
-import { 
+import brandStoryImage from "@/assets/image/indexBanner/品牌故事.png";
+import {
   brandHighlights, 
   // brandValues, 
   // standards
@@ -92,7 +93,7 @@ export function BrandPage() {
 
             <Reveal className="overflow-hidden rounded-[36px] border border-brand-gold/10 bg-white p-4 shadow-[0_16px_40px_rgba(18,34,25,0.06)]">
               <img
-                src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=oriental%20herbal%20luxury%20brand%20campaign%2C%20Chinese%20model%20in%20elegant%20green%20fashion%2C%20premium%20wellness%20product%20styling%2C%20editorial%20photography%2C%20realistic&image_size=landscape_16_9"
+                src={brandStoryImage}
                 alt="仙草甄选品牌氛围图"
                 className="h-[420px] w-full rounded-[28px] object-cover"
               />
