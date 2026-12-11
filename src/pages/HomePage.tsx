@@ -130,7 +130,7 @@ export function HomePage() {
                 </a>
               )}
             </div>
-            <div className="grid gap-4 pt-6 sm:grid-cols-2 xl:gap-6 xl:pt-8 2xl:grid-cols-4">
+            <div className="hidden gap-4 pt-6 sm:grid-cols-2 lg:grid xl:gap-6 xl:pt-8 2xl:grid-cols-4">
               {homeStats.map((item, index) => (
                 <Reveal
                   key={item.label}
@@ -144,7 +144,7 @@ export function HomePage() {
             </div>
           </Reveal>
 
-          <Reveal className="relative">
+          <Reveal className="hidden lg:block relative">
             <div className="absolute -left-8 top-10 hidden h-24 w-24 rounded-full border border-brand-gold/20 lg:block" />
             <div className="absolute -right-4 bottom-10 hidden h-28 w-28 rounded-full bg-brand-gold/15 blur-3xl lg:block" />
             <div
@@ -182,7 +182,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section-space">
+      <section className="hidden lg:block section-space">
         <div className="container grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           <SectionHeading
             eyebrow="Brand Story"
@@ -208,7 +208,7 @@ export function HomePage() {
       </section>
 
       {ENABLE_JOIN ? (
-        <section className="section-space bg-brand-sand/45">
+        <section className="hidden lg:block section-space bg-brand-sand/45">
           <div className="container">
             <SectionHeading
               eyebrow="Join Opportunity"
