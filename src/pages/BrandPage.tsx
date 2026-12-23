@@ -1,11 +1,17 @@
 // import { ShieldCheck, Sparkles, Sprout } from "lucide-react";
 
 // import { PageHero } from "@/components/common/PageHero";
+import { useEffect, useState } from "react";
+
 import { Reveal } from "@/components/common/Reveal";
 import { Seo } from "@/components/common/Seo";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { MainLayout } from "@/components/layout/MainLayout";
-import brandStoryImage from "@/assets/image/indexBanner/品牌故事.png";
+import brandCarousel4 from "@/assets/image/轮播/341AA3B6-2811-4A06-A794-16BEDF82475C.png";
+import brandCarousel5 from "@/assets/image/轮播/FE6A631A-3D3F-4414-B30E-57E74E2B8DFD.png";
+import brandCarousel3 from "@/assets/image/轮播/316AAAD2-793B-4194-A0CB-33D43F913C8F.png";
+import brandCarousel1 from "@/assets/image/轮播/1F74D11A-50D7-4E05-A251-0E542C79336A.png";
+import brandCarousel2 from "@/assets/image/轮播/E9D2322A-9691-4145-B2A6-43E04369A8DE.png";
 import {
   brandHighlights, 
   // brandValues, 
@@ -14,7 +20,33 @@ import {
 
 // const icons = [Sparkles, ShieldCheck, Sprout];
 
+const brandCarouselImages = [
+  brandCarousel1,
+  brandCarousel2,
+  brandCarousel3,
+  brandCarousel4,
+  brandCarousel5,
+] as const;
+const BRAND_CAROUSEL_INTERVAL = 4000;
+
 export function BrandPage() {
+  const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
+  const [isBannerHovered, setIsBannerHovered] = useState(false);
+
+  useEffect(() => {
+    if (brandCarouselImages.length <= 1 || isBannerHovered) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setCurrentBannerIndex((prev) => (prev + 1) % brandCarouselImages.length);
+    }, BRAND_CAROUSEL_INTERVAL);
+
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [isBannerHovered]);
+
   return (
     <MainLayout>
       <Seo title="品牌中心" />
@@ -73,30 +105,45 @@ export function BrandPage() {
         <div className="container">
           <SectionHeading
             eyebrow="Brand Highlights"
-            title="从愿景到标准，从标准到现实"
-            description="仙草甄选正在将健康哲学转化为可交付的品质实践"
+            title="仙草集团战略规划布局"
+            description="从产品研发、生产制造、市场销售全链路，实现全流程闭环管控"
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-[0.7fr_1.3fr]">
             <Reveal className="grid gap-5">
-              {brandHighlights.map((item, index) => (
+              {brandHighlights.map((item) => (
                 <div key={item.label} className="rounded-[30px] border border-brand-gold/10 bg-brand-forest p-8 text-brand-paper shadow-[0_20px_48px_rgba(18,34,25,0.14)]">
-                  <p className="font-serif-display text-4xl text-brand-gold">{item.value}</p>
+                  <p className="font-serif-display text-2xl text-brand-gold">{item.value}</p>
                   <p className="mt-4 text-sm tracking-[0.05em] text-brand-paper/72">{item.label}</p>
-                  {index === 0 ? (
-                    <p className="mt-4 text-sm leading-7 text-brand-paper/68">
-                      从产品矩阵到内容传播，仙草甄选持续构建更加完整的草本品牌体验。
-                    </p>
-                  ) : null}
                 </div>
               ))}
             </Reveal>
 
             <Reveal className="overflow-hidden rounded-[36px] border border-brand-gold/10 bg-white p-4 shadow-[0_16px_40px_rgba(18,34,25,0.06)]">
-              <img
-                src={brandStoryImage}
-                alt="仙草甄选品牌氛围图"
-                className="h-[420px] w-full rounded-[28px] object-cover"
-              />
+              <div
+                className="relative h-[420px] overflow-hidden rounded-[28px]"
+                onMouseEnter={() => setIsBannerHovered(true)}
+                onMouseLeave={() => setIsBannerHovered(false)}
+              >
+                {brandCarouselImages.map((banner, index) => (
+                  <img
+                    key={banner}
+                    src={banner}
+                    alt={`仙草甄选品牌轮播图 ${index + 1}`}
+                    className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${index === currentBannerIndex ? "opacity-100 scale-100" : "opacity-0 scale-105"}`}
+                  />
+                ))}
+              </div>
+              <div className="mt-4 flex items-center justify-center gap-2">
+                {brandCarouselImages.map((banner, index) => (
+                  <button
+                    key={banner}
+                    type="button"
+                    aria-label={`切换到第 ${index + 1} 张`}
+                    onClick={() => setCurrentBannerIndex(index)}
+                    className={`h-2.5 rounded-full transition-all ${index === currentBannerIndex ? "w-8 bg-brand-gold" : "w-2.5 bg-brand-sand hover:bg-brand-gold/40"}`}
+                  />
+                ))}
+              </div>
             </Reveal>
           </div>
         </div>

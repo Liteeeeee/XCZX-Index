@@ -53,7 +53,9 @@ export interface JoinItem {
 export const navItems: NavItem[] = [
   { label: "首页", enLabel: "HOME", path: "/" },
   { label: "品牌中心", enLabel: "BRAND", path: "/brand" },
-  ...(ENABLE_JOIN ? [{ label: "招商加盟", enLabel: "JOIN US", path: "/join" } as const] : []),
+  ...(ENABLE_JOIN
+    ? [{ label: "招商加盟", enLabel: "JOIN US", path: "/join" } as const]
+    : []),
   { label: "新闻资讯", enLabel: "NEWS", path: "/news" },
   { label: "产品中心", enLabel: "PRODUCTS", path: "/products" },
 ];
@@ -107,25 +109,42 @@ export const brandValues: JoinItem[] = [
   {
     id: "vision",
     title: "品牌愿景",
-    description: "致力推动东方食养的健康哲学，让道地草本融入民生日常，成为一种可触可感、从容自在的生活方式。",
+    description:
+      "致力推动东方食养的健康哲学，让道地草本融入民生日常，成为一种可触可感、从容自在的生活方式。",
   },
   {
     id: "people",
     title: "品牌承诺",
-    description: "甄选好仙草，健康更放心。用户的健康，是最高准则。严苛审鉴，透明溯源，护佑安心。",
+    description:
+      "甄选好仙草，健康更放心。用户的健康，是最高准则。严苛审鉴，透明溯源，护佑安心。",
   },
   {
     id: "promise",
     title: "产品定位",
-    description: "东方草本为根，现代科技为翼。千年食养智慧，化作日常轻养生的温柔陪伴。",
+    description:
+      "东方草本为根，现代科技为翼。千年食养智慧，化作日常轻养生的温柔陪伴。",
   },
 ];
 
 export const brandHighlights: StatItem[] = [
-  { value: "自研商城", label: "四大产品品类，药食同源，健康日化，健康食品，仙草文创，丰富的产品矩阵，带来更优质的健康服务。" },
-  { value: "1000m²仓储式直播基地", label: "集直播空间、仓储管理、订单履约、物流配送于一体，实现“前播后仓、即播即发”的高效协同。" },
-  { value: "6000+种草账号", label: "聚焦抖音输出中医养生、体质调养食疗科普等专业干货，让中式养生，成为更多国人的健康之选。" },
-  { value: "30000+线下诊所/药店", label: "上万量级的线下渠道连结，让我们的产品能够便捷抵达更多用户手中。院中店模式携手药食坊，将线下门店开进三甲医院。更高规格的健康认可，更直观的实体感受。" },
+  {
+    value: "德旺记(北京)食品有限公司",
+    label: "德旺记(北京)食品有限公司，是仙草集团旗下健康食品品牌，专注健康食品选品、产品开发与品牌运营。紧跟健康消费趋势，聚焦日常养生膳食需求，围绕滋补、轻养类食品进行品类创新。依托集团供应链与研发能力，建立完善品控流程，严控原料、配方与成品检测，坚持安全优先，为消费者提供安心优质的健康食品。",
+  },
+  {
+    value: "一县一品(天津)供应链有限公司",
+    label:
+      "一县一品(天津)供应链有限公司，是仙草集团旗下助农供应链平台。面向全国县域，整合地理标志农产品、地方特色好物，打通产地与商超零售终端。以商超特色主题展区为载体，实现产地产品展示、体验、现货销售一体化运营，拓宽农产品销售渠道，赋能县域农业发展，助力乡村振兴。",
+  },
+  {
+    value: "仙草甄选(天津)电子商务有限公司",
+    label:
+      "仙草甄选(天津)电子商务有限公司，是集团直播电商与新零售运营主体。打造仓储一体化直播基地，采用“前播后仓”模式，直播间与现货仓库一体。基地设有标准化直播间和大容量现货仓储，所见即为仓库现货，缩短发货链路。面向品牌方、主播及供应链伙伴，提供直播、仓储、发货、售后一站式电商服务。",
+  },
+  {
+    value: "百旺记(成都)食品有限公司",
+    label: "仙草甄选食品产研工厂，食品口感及配方研发，食品生产工厂百旺记(成都)食品有限公司，由德旺记(北京)食品有限公司与四川百承医药有限公司合资设立，是集团健康食品研发生产基地。依托医药研发与质控经验，践行‘以做药的标准做食品’。严选原料、科学配比，把医药级严谨标准融入食品研发、生产与检测环节，稳定输出安全高品质的健康食品，为集团各渠道供应产品。",
+  },
 ];
 
 export const timeline: TimelineItem[] = [
@@ -169,7 +188,8 @@ export const joinAdvantages: JoinItem[] = [
   {
     id: "brand",
     title: "品牌力支撑",
-    description: "统一视觉、标准物料与内容模板同步输出，提升门店或渠道陈列效率。",
+    description:
+      "统一视觉、标准物料与内容模板同步输出，提升门店或渠道陈列效率。",
   },
   {
     id: "product",
@@ -192,7 +212,8 @@ export const supportPolicies: JoinItem[] = [
   {
     id: "display",
     title: "陈列支持",
-    description: "提供橱窗、货架、礼盒陈列与节令氛围物料，帮助渠道快速呈现品牌质感。",
+    description:
+      "提供橱窗、货架、礼盒陈列与节令氛围物料，帮助渠道快速呈现品牌质感。",
   },
   {
     id: "promotion",
@@ -207,10 +228,26 @@ export const supportPolicies: JoinItem[] = [
 ];
 
 export const joinProcess: JoinItem[] = [
-  { id: "consult", title: "初步沟通", description: "了解合作城市、场景、渠道体量与资源条件。" },
-  { id: "plan", title: "方案匹配", description: "输出合作模式、产品方案与陈列建议。" },
-  { id: "sign", title: "签约落地", description: "完成签约、物料准备与开业前培训。" },
-  { id: "grow", title: "持续增长", description: "联合活动执行与复购经营，形成长期合作闭环。" },
+  {
+    id: "consult",
+    title: "初步沟通",
+    description: "了解合作城市、场景、渠道体量与资源条件。",
+  },
+  {
+    id: "plan",
+    title: "方案匹配",
+    description: "输出合作模式、产品方案与陈列建议。",
+  },
+  {
+    id: "sign",
+    title: "签约落地",
+    description: "完成签约、物料准备与开业前培训。",
+  },
+  {
+    id: "grow",
+    title: "持续增长",
+    description: "联合活动执行与复购经营，形成长期合作闭环。",
+  },
 ];
 
 export const products: ProductItem[] = [
@@ -218,7 +255,8 @@ export const products: ProductItem[] = [
     id: "p1",
     name: "灵芝元饮",
     subtitle: "轻养草本礼盒",
-    description: "围绕灵芝、陈皮与枣香层次打造的经典轻养礼盒，适合日常送礼与企业伴手礼场景。",
+    description:
+      "围绕灵芝、陈皮与枣香层次打造的经典轻养礼盒，适合日常送礼与企业伴手礼场景。",
     tags: ["礼赠", "灵芝", "高端包装"],
     image: makeImage(
       "premium Chinese herbal wellness gift box with dark green and gold packaging, lingzhi mushroom ingredients, luxury still life on stone pedestal, realistic product photography",
@@ -230,7 +268,8 @@ export const products: ProductItem[] = [
     id: "p2",
     name: "人参玉露",
     subtitle: "晨间元气系列",
-    description: "以人参和温润本草组合构成晨间轻养方案，适合通勤与高强度工作人群。",
+    description:
+      "以人参和温润本草组合构成晨间轻养方案，适合通勤与高强度工作人群。",
     tags: ["人参", "通勤轻养", "便携"],
     image: makeImage(
       "oriental herbal wellness drink bottle set, ginseng roots, elegant luxury Chinese brand packaging, deep green and gold, soft natural light, realistic",
@@ -317,7 +356,8 @@ export const newsItems: NewsItem[] = [
     id: "n1",
     slug: "brand-upgrade",
     title: "仙草甄选完成品牌升级，发布东方草本轻奢视觉体系",
-    summary: "品牌以东方本草为灵感，完成官网、包装与内容表达的整体升级，强化礼赠与生活方式场景。",
+    summary:
+      "品牌以东方本草为灵感，完成官网、包装与内容表达的整体升级，强化礼赠与生活方式场景。",
     date: "2026-04-18",
     cover: makeImage(
       "Chinese luxury herbal brand launch event, emerald and gold visual installation, realistic editorial event photography",
@@ -333,7 +373,8 @@ export const newsItems: NewsItem[] = [
     id: "n2",
     slug: "herbal-selection-standard",
     title: "仙草甄选发布八大草本甄选标准，强化原料与品控透明度",
-    summary: "从产地、采收、配伍、稳定性到包装审美，品牌首次对外公开产品甄选逻辑。",
+    summary:
+      "从产地、采收、配伍、稳定性到包装审美，品牌首次对外公开产品甄选逻辑。",
     date: "2026-03-07",
     cover: makeImage(
       "premium herbal ingredients flat lay with Chinese medicine botanicals, laboratory notes and elegant packaging, realistic",
@@ -349,7 +390,8 @@ export const newsItems: NewsItem[] = [
     id: "n3",
     slug: "channel-partnership",
     title: "仙草甄选启动城市渠道共创计划，开放精品零售与礼赠合作",
-    summary: "面向精品商超、礼赠渠道、企业团购与生活方式门店，仙草甄选开启新的合作计划。",
+    summary:
+      "面向精品商超、礼赠渠道、企业团购与生活方式门店，仙草甄选开启新的合作计划。",
     date: "2026-02-11",
     cover: makeImage(
       "premium lifestyle retail store display for Chinese herbal brand, elegant shelves, green and gold packaging, realistic interior photo",
@@ -365,7 +407,8 @@ export const newsItems: NewsItem[] = [
     id: "n4",
     slug: "seasonal-gift-box",
     title: "节气礼赠场景持续升温，草本礼盒成为企业福利新选择",
-    summary: "在节气营销与企业福利场景中，草本礼盒正在成为兼具健康价值与审美价值的新选择。",
+    summary:
+      "在节气营销与企业福利场景中，草本礼盒正在成为兼具健康价值与审美价值的新选择。",
     date: "2025-12-28",
     cover: makeImage(
       "premium seasonal gift box for Chinese herbal wellness brand, office gifting scene, elegant realistic photography",
@@ -381,7 +424,8 @@ export const newsItems: NewsItem[] = [
     id: "n5",
     slug: "tea-house-pop-up",
     title: "仙草甄选草本快闪空间亮相城市茶生活节",
-    summary: "品牌以“草本轻养会客厅”为主题打造沉浸式快闪空间，展示产品和礼赠方案。",
+    summary:
+      "品牌以“草本轻养会客厅”为主题打造沉浸式快闪空间，展示产品和礼赠方案。",
     date: "2025-10-09",
     cover: makeImage(
       "Chinese herbal luxury brand pop-up space, tea lifestyle festival, emerald green pavilion with gold details, realistic event photography",
