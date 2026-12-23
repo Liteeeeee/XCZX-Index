@@ -7,11 +7,11 @@ import { Reveal } from "@/components/common/Reveal";
 import { Seo } from "@/components/common/Seo";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { MainLayout } from "@/components/layout/MainLayout";
-import brandCarousel4 from "@/assets/image/轮播/341AA3B6-2811-4A06-A794-16BEDF82475C.png";
-import brandCarousel5 from "@/assets/image/轮播/FE6A631A-3D3F-4414-B30E-57E74E2B8DFD.png";
-import brandCarousel3 from "@/assets/image/轮播/316AAAD2-793B-4194-A0CB-33D43F913C8F.png";
-import brandCarousel1 from "@/assets/image/轮播/1F74D11A-50D7-4E05-A251-0E542C79336A.png";
-import brandCarousel2 from "@/assets/image/轮播/E9D2322A-9691-4145-B2A6-43E04369A8DE.png";
+import brandCarousel1 from "@/assets/image/轮播/人像.png";
+import brandCarousel2 from "@/assets/image/轮播/tengcha.png";
+import brandCarousel3 from "@/assets/image/轮播/ai.png";
+import brandCarousel4 from "@/assets/image/轮播/316AAAD2-793B-4194-A0CB-33D43F913C8F.png";
+import brandCarousel5 from "@/assets/image/轮播/E9D2322A-9691-4145-B2A6-43E04369A8DE.png";
 import {
   brandHighlights, 
   // brandValues, 
